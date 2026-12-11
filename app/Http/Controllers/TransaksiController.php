@@ -6,6 +6,18 @@ use Illuminate\Http\Request;
 
 class TransaksiController extends Controller
 {
+        // Logika Switch-Case: Menentukan label jenis transaksi
+    private function labelJenis($jenis)
+    {
+        switch ($jenis) {
+            case 'pemasukan':
+                return '💰 Pemasukan';
+            case 'pengeluaran':
+                return '💸 Pengeluaran';
+            default:
+                return '❓ Tidak Diketahui';
+        }
+    }
     public function index()
     {
         $transaksis = Transaksi::with('kategori')->latest()->get();
